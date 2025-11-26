@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Booking — Travel Explorer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans">
+
+  <nav class="bg-white shadow fixed w-full z-40">
+    <div class="max-w-4xl mx-auto px-4">
+      <div class="flex items-center justify-between h-16">
+        <div class="text-lg font-bold text-green-800">Travel Explorer</div>
+        <a href="index.html" class="text-sm text-gray-600">← Back to home</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-3xl mx-auto mt-24 p-6 bg-white rounded-lg shadow">
+    <h1 id="placeTitle" class="text-2xl font-bold mb-2">Booking</h1>
+    <p id="subtitle" class="text-gray-600 mb-6">Fill details and send booking confirmation by email.</p>
+
+    <form id="bookingForm" class="space-y-4">
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Destination</label>
+        <input id="placeInput" type="text" readonly class="mt-1 block w-full border rounded px-3 py-2 bg-gray-50" />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Room Type</label>
+        <select id="roomType" class="mt-1 block w-full border rounded px-3 py-2">
+          <option value="standard">Standard</option>
+          <option value="deluxe">Deluxe</option>
+          <option value="premium">Premium</option>
+        </select>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Nights</label>
+          <input id="nights" type="number" min="1" value="1" class="mt-1 block w-full border rounded px-3 py-2" />
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Guests</label>
+          <input id="guests" type="number" min="1" value="1" class="mt-1 block w-full border rounded px-3 py-2" />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Your Name</label>
+        <input id="guestName" type="text" required class="mt-1 block w-full border rounded px-3 py-2" />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Your Email</label>
+        <input id="guestEmail" type="email" required class="mt-1 block w-full border rounded px-3 py-2" />
+      </div>
+
+      <div class="flex items-center justify-between">
+        <div class="text-lg font-semibold">Total: <span id="totalPrice">₹0</span></div>
+        <div>
+          <button id="sendEmail" type="button" class="bg-green-600 text-white px-4 py-2 rounded">Send Email Confirmation</button>
+        </div>
+      </div>
+    </form>
+
+    <p id="note" class="mt-4 text-sm text-gray-500">Clicking "Send Email Confirmation" will open your email app with a pre-filled booking message. Send it to confirm booking.</p>
+  </main>
+
+  <script>
+    // Parse URL params to prefill destination & prices
+    function qs(key){ const params = new URLSearchParams(window.location.search); return params.get(key); }
+    const place = decodeURIComponent(qs('place') || '');
+    const standard = Number(qs('standard') || 0);
+    const deluxe = Number(qs('deluxe') || 0);
+    const premium = Number(qs('premium') || 0);
+
+    document.getElementById('placeTitle').innerText = place ? `Booking — ${place}` : 'Booking';
+    document.getElementById('placeInput').value = place || '';
+
+    const roomTypeEl = document.getElementById('roomType');
+    const nightsEl = document.getElementById('nights');
+    const totalEl = document.getElementById('totalPrice');
+
+    function priceFor(type){
+      if(type === 'standard') return standard;
+      if(type === 'deluxe') return deluxe;
+      if(type === 'premium') return premium;
+      return 0;
+    }
+
+    function updateTotal(){
+      const nights = Math.max(1, Number(nightsEl.value || 1));
+      const type = roomTypeEl.value;
+      const perNight = priceFor(type);
+      const total = perNight * nights;
+      totalEl.innerText = `₹${total.toLocaleString()}`;
+    }
+
+    roomTypeEl.addEventListener('change', updateTotal);
+    nightsEl.addEventListener('input', updateTotal);
+
+    // initial calculate
+    updateTotal();
+
+    // Email confirmation — opens mail client with prefilled fields
+    document.getElementById('sendEmail').addEventListener('click', ()=>{
+      const name = document.getElementById('guestName').value.trim();
+      const email = document.getElementById('guestEmail').value.trim();
+      const nights = Math.max(1, Number(nightsEl.value || 1));
+      const guests = Math.max(1, Number(document.getElementById('guests').value || 1));
+      const type = roomTypeEl.value;
+      const perNight = priceFor(type);
+      const total = perNight * nights;
+
+      if(!name || !email){
+        alert('Please enter your name and email before sending confirmation.');
+        return;
+      }
+
+      // Build email: to = your business email (you can change), using mailto:
+      const to = ''; // leave empty so user can choose recipient (or put your booking email)
+      const subject = encodeURIComponent(`Booking request: ${place} — ${name}`);
+      const body = encodeURIComponent(
+`Hello,
+
+I would like to book the following:
+
+Destination: ${place}
+Room type: ${type.toUpperCase()}
+Nights: ${nights}
+Guests: ${guests}
+
+Guest name: ${name}
+Guest email: ${email}
+
+Total amount (estimated): ₹${total.toLocaleString()}
+
+Please confirm this booking and provide payment instructions / next steps.
+
+Thank you,
+${name}`
+      );
+
+      // Open mail client
+      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+
+      // Optional: show a short on-screen confirmation
+      setTimeout(()=> {
+        alert('Email composer opened. Please send the email to complete your booking.');
+      }, 300);
+    });
+  </script>
+</body>
+</html>

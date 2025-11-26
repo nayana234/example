@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Travel Explorer — USA & India</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans">
+
+  <!-- NAV -->
+  <nav class="bg-white shadow fixed w-full z-40">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex items-center justify-between h-16">
+        <div class="text-lg font-bold text-green-800">Travel Explorer</div>
+        <div class="hidden md:flex space-x-6">
+          <a href="#home" class="text-green-700">Home</a>
+          <a href="#destinations" class="">Destinations</a>
+          <a href="#contact" class="">Contact</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="home" class="relative h-64 md:h-96 flex items-center justify-center bg-gray-900 mt-16 overflow-hidden">
+    <img class="absolute inset-0 w-full h-full object-cover opacity-70" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1800&q=80" alt="hero">
+    <div class="relative text-center px-6">
+      <h1 class="text-2xl md:text-5xl font-extrabold text-white">Explore Top Destinations — USA & India</h1>
+      <p class="mt-2 text-white/90 max-w-2xl mx-auto">View details and go to booking page to confirm via email.</p>
+    </div>
+  </header>
+
+  <!-- DESTINATIONS -->
+  <section id="destinations" class="py-12 max-w-7xl mx-auto px-4">
+    <h2 class="text-2xl md:text-3xl font-bold text-center mb-8">Popular Destinations</h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+      <!-- Card format: include data attributes or query params on Book link -->
+      <article class="card bg-white rounded-lg shadow">
+        <img class="card-img rounded-t-lg" src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=1200&q=80" alt="Yosemite">
+        <div class="p-5">
+          <h3 class="text-xl font-semibold">Yosemite National Park</h3>
+          <p class="text-sm text-gray-500">California, USA</p>
+          <p class="mt-3 text-green-700 font-bold">Standard ₹7,500 · Deluxe ₹10,900 · Premium ₹15,900</p>
+          <div class="mt-4 flex justify-between items-center">
+            <button class="view-details btn-link" data-open="yosemiteModal">View Details</button>
+            <a class="btn-primary" href="booking.html?place=Yosemite%20National%20Park&standard=7500&deluxe=10900&premium=15900">Book Now</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card bg-white rounded-lg shadow">
+        <img class="card-img rounded-t-lg" src="https://images.unsplash.com/photo-1469474968152-2e859c6d7162?auto=format&fit=crop&w=1200&q=80" alt="Ladakh">
+        <div class="p-5">
+          <h3 class="text-xl font-semibold">Ladakh</h3>
+          <p class="text-sm text-gray-500">Jammu & Kashmir, India</p>
+          <p class="mt-3 text-green-700 font-bold">Standard ₹8,900 · Deluxe ₹12,900 · Premium ₹18,500</p>
+          <div class="mt-4 flex justify-between items-center">
+            <button class="view-details btn-link" data-open="ladakhModal">View Details</button>
+            <a class="btn-primary" href="booking.html?place=Ladakh&standard=8900&deluxe=12900&premium=18500">Book Now</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card bg-white rounded-lg shadow">
+        <img class="card-img rounded-t-lg" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80" alt="Goa">
+        <div class="p-5">
+          <h3 class="text-xl font-semibold">Goa</h3>
+          <p class="text-sm text-gray-500">Goa, India</p>
+          <p class="mt-3 text-green-700 font-bold">Standard ₹4,500 · Deluxe ₹7,900 · Premium ₹11,900</p>
+          <div class="mt-4 flex justify-between items-center">
+            <button class="view-details btn-link" data-open="goaModal">View Details</button>
+            <a class="btn-primary" href="booking.html?place=Goa&standard=4500&deluxe=7900&premium=11900">Book Now</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card bg-white rounded-lg shadow">
+        <img class="card-img rounded-t-lg" src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=80" alt="Niagara">
+        <div class="p-5">
+          <h3 class="text-xl font-semibold">Niagara Falls</h3>
+          <p class="text-sm text-gray-500">New York, USA</p>
+          <p class="mt-3 text-green-700 font-bold">Standard ₹8,900 · Deluxe ₹13,500 · Premium ₹17,900</p>
+          <div class="mt-4 flex justify-between items-center">
+            <button class="view-details btn-link" data-open="niagaraModal">View Details</button>
+            <a class="btn-primary" href="booking.html?place=Niagara%20Falls&standard=8900&deluxe=13500&premium=17900">Book Now</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card bg-white rounded-lg shadow">
+        <img class="card-img rounded-t-lg" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80" alt="Grand Canyon">
+        <div class="p-5">
+          <h3 class="text-xl font-semibold">Grand Canyon</h3>
+          <p class="text-sm text-gray-500">Arizona, USA</p>
+          <p class="mt-3 text-green-700 font-bold">Standard ₹9,500 · Deluxe ₹13,900 · Premium ₹18,900</p>
+          <div class="mt-4 flex justify-between items-center">
+            <button class="view-details btn-link" data-open="grandModal">View Details</button>
+            <a class="btn-primary" href="booking.html?place=Grand%20Canyon&standard=9500&deluxe=13900&premium=18900">Book Now</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card bg-white rounded-lg shadow">
+        <img class="card-img rounded-t-lg" src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=80" alt="Yellowstone">
+        <div class="p-5">
+          <h3 class="text-xl font-semibold">Yellowstone</h3>
+          <p class="text-sm text-gray-500">Wyoming, USA</p>
+          <p class="mt-3 text-green-700 font-bold">Standard ₹10,900 · Deluxe ₹15,900 · Premium ₹21,900</p>
+          <div class="mt-4 flex justify-between items-center">
+            <button class="view-details btn-link" data-open="yellowstoneModal">View Details</button>
+            <a class="btn-primary" href="booking.html?place=Yellowstone&standard=10900&deluxe=15900&premium=21900">Book Now</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Add more cards similarly as needed... -->
+
+    </div>
+  </section>
+
+  <!-- CONTACT & FOOTER (simple) -->
+  <footer class="bg-gray-900 text-gray-300 py-8 mt-12">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <p>&copy; 2025 Travel Explorer. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- VIEW DETAILS MODALS (simple inline modals) -->
+  <div id="yosemiteModal" class="modal hidden fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-lg max-w-lg w-full p-6 relative">
+      <button data-close class="absolute right-4 top-3 text-2xl text-gray-600" aria-label="Close">&times;</button>
+      <h3 class="text-2xl font-bold mb-2">Yosemite National Park</h3>
+      <p class="text-gray-700 mb-3">Famous for granite cliffs, waterfalls and giant sequoias.</p>
+      <p class="font-semibold text-green-700">Standard ₹7,500 · Deluxe ₹10,900 · Premium ₹15,900</p>
+    </div>
+  </div>
+
+  <div id="ladakhModal" class="modal hidden fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-lg max-w-lg w-full p-6 relative">
+      <button data-close class="absolute right-4 top-3 text-2xl text-gray-600" aria-label="Close">&times;</button>
+      <h3 class="text-2xl font-bold mb-2">Ladakh</h3>
+      <p class="text-gray-700 mb-3">Cold desert valley, monasteries & unique landscapes.</p>
+      <p class="font-semibold text-green-700">Standard ₹8,900 · Deluxe ₹12,900 · Premium ₹18,500</p>
+    </div>
+  </div>
+
+  <div id="goaModal" class="modal hidden fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-lg max-w-lg w-full p-6 relative">
+      <button data-close class="absolute right-4 top-3 text-2xl text-gray-600" aria-label="Close">&times;</button>
+      <h3 class="text-2xl font-bold mb-2">Goa</h3>
+      <p class="text-gray-700 mb-3">Beaches, water sports and nightlife.</p>
+      <p class="font-semibold text-green-700">Standard ₹4,500 · Deluxe ₹7,900 · Premium ₹11,900</p>
+    </div>
+  </div>
+
+  <div id="niagaraModal" class="modal hidden fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-lg max-w-lg w-full p-6 relative">
+      <button data-close class="absolute right-4 top-3 text-2xl text-gray-600" aria-label="Close">&times;</button>
+      <h3 class="text-2xl font-bold mb-2">Niagara Falls</h3>
+      <p class="text-gray-700 mb-3">Spectacular waterfalls and boat rides.</p>
+      <p class="font-semibold text-green-700">Standard ₹8,900 · Deluxe ₹13,500 · Premium ₹17,900</p>
+    </div>
+  </div>
+
+  <div id="grandModal" class="modal hidden fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-lg max-w-lg w-full p-6 relative">
+      <button data-close class="absolute right-4 top-3 text-2xl text-gray-600" aria-label="Close">&times;</button>
+      <h3 class="text-2xl font-bold mb-2">Grand Canyon</h3>
+      <p class="text-gray-700 mb-3">Vast canyon with layered sandstone buttes.</p>
+      <p class="font-semibold text-green-700">Standard ₹9,500 · Deluxe ₹13,900 · Premium ₹18,900</p>
+    </div>
+  </div>
+
+  <div id="yellowstoneModal" class="modal hidden fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-lg max-w-lg w-full p-6 relative">
+      <button data-close class="absolute right-4 top-3 text-2xl text-gray-600" aria-label="Close">&times;</button>
+      <h3 class="text-2xl font-bold mb-2">Yellowstone</h3>
+      <p class="text-gray-700 mb-3">Geysers, hot springs and wildlife.</p>
+      <p class="font-semibold text-green-700">Standard ₹10,900 · Deluxe ₹15,900 · Premium ₹21,900</p>
+    </div>
+  </div>
+
+  <script>
+    // modal open/close logic
+    document.querySelectorAll('[data-open]').forEach(btn=>{
+      btn.addEventListener('click',e=>{
+        e.preventDefault();
+        const id = btn.getAttribute('data-open');
+        document.getElementById(id).classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+    document.querySelectorAll('[data-close]').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        btn.closest('.modal').classList.add('hidden');
+        document.body.style.overflow = '';
+      });
+    });
+    document.addEventListener('keydown',e=>{
+      if(e.key === 'Escape') document.querySelectorAll('.modal').forEach(m=>m.classList.add('hidden'));
+    });
+    document.querySelectorAll('.modal').forEach(modal=>{
+      modal.addEventListener('click',e=>{
+        if(e.target === modal) { modal.classList.add('hidden'); document.body.style.overflow = ''; }
+      });
+    });
+  </script>
+</body>
+</html>
